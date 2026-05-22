@@ -1,0 +1,626 @@
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sains Ternakan Malaysia: Interactive Growth Derivative Analyzer</title>
+    <!-- Tailwind CSS for high-quality dashboard aesthetics -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for graphing -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for beautiful, thematic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering gorgeous LaTeX mathematical formulas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+        .card-glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Pulse effect for interactive elements */
+        .pulse-active {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body class="gradient-bg text-slate-100 min-h-screen pb-12">
+
+    <!-- Header / Academic Banner -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500 text-slate-950 p-2.5 rounded-xl shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-cow text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-wider text-emerald-400 uppercase">SFH: Animal Husbandry Technology</span>
+                    <h1 class="text-xl font-extrabold text-white tracking-tight">Malaysian Broiler Growth Derivative Analyzer</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 text-xs">
+                <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+                <span class="text-slate-300 font-medium">Interactive Bioscience Lab</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Scenario, Formulas, and Citations (5 cols) -->
+            <section class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- Bioscience Context Card -->
+                <div class="card-glass rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-feather-pointed text-emerald-400"></i>
+                        <h2 class="text-lg font-bold text-white">The Bioscience Scenario</h2>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        In Malaysian commercial poultry farming (such as operations under 
+                        <span class="text-emerald-300 font-semibold">Leong Hup</span> or <span class="text-emerald-300 font-semibold">Huat Lai</span>), 
+                        environmental factors like high ambient humidity and heat stress severely impact bird physiology. 
+                        Using a **modern closed-house ventilation system (evaporative cooling pad)**, we monitor the 
+                        biomass growth of <strong>Ross 308 Broilers</strong> over their standard 42-day cycle.
+                    </p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        To optimize the **Feed Conversion Ratio (FCR)** and decide the absolute best market harvesting date, 
+                        husbandry managers cannot rely solely on absolute cumulative weight, \(f(x)\). We must examine the 
+                        <strong>instantaneous growth rate</strong>, represented by the first derivative \(f'(x)\), measured in **grams per day**. 
+                        This reveals the transition point between rapid lean muscle development and less efficient fat deposition.
+                    </p>
+                </div>
+
+                <!-- Mathematical Model & Formula Card -->
+                <div class="card-glass rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-calculator text-indigo-400"></i>
+                        <h2 class="text-lg font-bold text-white">The Mathematical Model</h2>
+                    </div>
+
+                    <!-- Formula Displays using MathJax LaTeX -->
+                    <div class="space-y-4 mb-4">
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Cumulative Growth Function:</span>
+                            <div class="text-sm md:text-base text-emerald-300 font-mono overflow-x-auto py-1">
+                                $$f(x) = -0.008x^3 + 1.55x^2 + 10x + 42$$
+                            </div>
+                            <span class="text-[11px] text-slate-400 mt-1 block">
+                                Where \(x\) is bird age in days, and \(f(x)\) is body weight in grams (Hatch Weight = \(42\text{g}\)).
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Instantaneous Growth Rate (Derivative):</span>
+                            <div class="text-sm md:text-base text-indigo-300 font-mono overflow-x-auto py-1">
+                                $$f'(x) = \frac{df}{dx} = -0.024x^2 + 3.1x + 10$$
+                            </div>
+                            <span class="text-[11px] text-slate-400 mt-1 block">
+                                Represents daily weight gain rate in **grams/day**. Calculates feed utilization peak.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400 space-y-2">
+                        <div class="flex items-start gap-2">
+                            <span class="text-amber-400 font-bold">Concept:</span>
+                            <p>
+                                The derivative \(f'(x)\) geometrically represents the <strong>slope of the tangent line</strong> 
+                                touching the growth curve. Click on the right graph to visualize this slope dynamically!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feed Economy & FCR Calculator Add-on -->
+                <div class="card-glass rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-coins text-amber-400"></i>
+                            <h2 class="text-lg font-bold text-white">Husbandry Telemetry</h2>
+                        </div>
+                        <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] px-2 py-0.5 rounded font-mono uppercase">Live FCR Model</span>
+                    </div>
+                    <p class="text-slate-300 text-xs mb-4">
+                        Adjust feed cost to estimate optimization limits as broiler growth rates shift.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="text-slate-400">Commercial Broiler Feed Cost (RM/kg):</label>
+                                <span class="text-amber-400 font-bold" id="feedCostVal">RM 2.80</span>
+                            </div>
+                            <input type="range" id="feedCostInput" min="1.80" max="4.50" step="0.10" value="2.80" 
+                                   class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div class="bg-slate-900/40 p-3 rounded-xl border border-slate-800">
+                                <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Estimated FCR at Day 35</span>
+                                <span class="text-lg font-bold text-white" id="fcrVal">1.62</span>
+                            </div>
+                            <div class="bg-slate-900/40 p-3 rounded-xl border border-slate-800">
+                                <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Optimal Feed Cost/Kg</span>
+                                <span class="text-lg font-bold text-emerald-400" id="feedProfitVal">RM 4.54</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Data Citations Card -->
+                <div class="card-glass rounded-2xl p-4 shadow-xl border-l-4 border-l-emerald-500 text-xs">
+                    <p class="font-bold text-slate-200 mb-2"><i class="fa-solid fa-graduation-cap text-emerald-400 mr-1"></i> Academic Data References:</p>
+                    <ul class="space-y-2 text-slate-400">
+                        <li>
+                            <i class="fa-solid fa-globe mr-1"></i> 
+                            <a href="https://www.dvs.gov.my" target="_blank" class="text-emerald-400 hover:underline">
+                                Department of Veterinary Services (DVS) Malaysia (dvs.gov.my)
+                            </a>: Standard Broiler Production Profiles in Southeast Asian climates.
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-globe mr-1"></i> 
+                            <a href="https://www.mardi.gov.my" target="_blank" class="text-emerald-400 hover:underline">
+                                MARDI Poultry Systems (mardi.gov.my)
+                            </a>: FCR optimization models in Malaysian closed-house environments.
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-globe mr-1"></i> 
+                            <a href="https://www.aviagen.com" target="_blank" class="text-emerald-400 hover:underline">
+                                Ross 308 Broiler Objectives
+                            </a>: Genetic potential baseline for bird metrics.
+                        </li>
+                    </ul>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Interactive Graphic Interface (7 cols) -->
+            <section class="lg:col-span-7 flex flex-col gap-6">
+                
+                <!-- Main Interactive Graph Card -->
+                <div class="card-glass rounded-2xl p-6 shadow-xl flex flex-col gap-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-white">Bird Growth Dynamics Visualizer</h2>
+                            <p class="text-xs text-slate-400">Click anywhere on the plot area to project the mathematical derivative & tangent lines!</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="btnPlay" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition duration-200 shadow-lg shadow-emerald-500/20">
+                                <i class="fa-solid fa-play"></i> Animate Lifecycle
+                            </button>
+                            <button id="btnReset" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-semibold px-3 py-2 rounded-xl text-xs transition duration-200">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container with fixed aspects -->
+                    <div class="relative w-full h-80 sm:h-96 md:h-[400px] bg-slate-950/40 rounded-xl p-2 border border-slate-800/80">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center text-[11px] text-slate-400 gap-2 border-t border-slate-800 pt-3">
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-emerald-500 rounded"></span> f(x) Weight (g)</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-indigo-400 rounded"></span> f'(x) Growth Rate (g/day)</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-rose-500 rounded"></span> Tangent at selected point</span>
+                        </div>
+                        <div class="text-indigo-400 font-semibold">
+                            <i class="fa-regular fa-hand-pointer mr-1"></i> Click to calculate
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Dynamic Analysis Output Panel -->
+                <div id="interactiveConsole" class="card-glass rounded-2xl p-6 shadow-xl border border-slate-700/60 transition-all duration-300 min-h-[220px] flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-800/80 mb-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></div>
+                                <h3 class="font-bold text-white text-md">Telemetry Assessment Output</h3>
+                            </div>
+                            <div class="text-xs text-slate-400">
+                                Day <span id="telemetryDay" class="font-bold text-emerald-400 text-sm">0</span> of 42
+                            </div>
+                        </div>
+
+                        <!-- Grid Telemetry Info -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                            <!-- Cumulative Weight -->
+                            <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
+                                    <i class="fa-solid fa-weight-scale text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Broiler Weight f(x)</span>
+                                    <span class="text-lg font-bold text-white" id="outWeight">42 g</span>
+                                </div>
+                            </div>
+                            <!-- Derivative / Weight Gain Rate -->
+                            <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg">
+                                    <i class="fa-solid fa-chart-line text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Growth Rate f'(x)</span>
+                                    <span class="text-lg font-bold text-white" id="outRate">10.00 g/day</span>
+                                </div>
+                            </div>
+                            <!-- Virtual Husbandry Chicken Scale Display -->
+                            <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                                <div class="flex flex-col justify-center">
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Animal Scale Unit</span>
+                                    <span class="text-xs font-semibold text-amber-400" id="scaleStage">Hatchling</span>
+                                </div>
+                                <div class="w-10 h-10 bg-amber-500/10 rounded-lg flex items-center justify-center relative overflow-hidden">
+                                    <i id="chickenIcon" class="fa-solid fa-egg text-xl text-amber-400 transition-all duration-300"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical and Layman Explanations -->
+                        <div class="space-y-3 bg-slate-950/40 p-4 rounded-xl border border-slate-800">
+                            <div>
+                                <span class="text-[10px] text-emerald-400 uppercase font-bold tracking-wider block">Layman Veterinary Analysis</span>
+                                <p id="laymanExplanation" class="text-slate-300 text-sm leading-relaxed mt-1">
+                                    Welcome, SFH Student. Tap any coordinates on the graph to run differential calculations! At Day 0, the newborn hatchling relies on yolk reserves. Maintain brooding temperature at 32°C to ensure gut development.
+                                </p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-2">
+                                <span class="text-[10px] text-indigo-300 uppercase font-bold tracking-wider block">Derivative Significance (Calculus to Farming)</span>
+                                <p id="derivativeExplanation" class="text-slate-400 text-xs leading-relaxed mt-0.5">
+                                    The slope at x = 0 is 10.00. This indicates the biological velocity of cellular accretion. Highly localized metabolic power at this stage determines final skeletal structure.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Script Blocks for Math Modeling and Chart Implementation -->
+    <script>
+        
+        // Mathematical Coefficients for f(x) = ax^3 + bx^2 + cx + d
+        const a = -0.008;
+        const b = 1.55;
+        const c = 10;
+        const d = 42;
+
+        // Cumulative Weight Function: f(x)
+        function getWeight(x) {
+            return (a * Math.pow(x, 3)) + (b * Math.pow(x, 2)) + (c * x) + d;
+        }
+
+        // Instantaneous Growth Rate (First Derivative): f'(x)
+        function getDerivative(x) {
+            return (3 * a * Math.pow(x, 2)) + (2 * b * x) + c;
+        }
+
+        // Standard Ross 308 FCR curve simulation based on age
+        function getFcr(x) {
+            if (x === 0) return 0;
+            // Ross 308 standards: starts efficient (~1.0) and increases as body size maintenance takes over energy intakes
+            return (1.0 + (x * 0.018)).toFixed(2);
+        }
+
+        // Generate data points for day 0 to 42
+        const labels = Array.from({length: 43}, (_, i) => i);
+        const weightData = labels.map(day => getWeight(day));
+        const rateData = labels.map(day => getDerivative(day));
+
+        let activeDay = 0;
+        let animationInterval = null;
+
+        const ctx = document.getElementById('growthChart').getContext('2d');
+
+        // Setup the initial Chart structure
+        const chartData = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Cumulative Weight f(x) (grams)',
+                    data: weightData,
+                    borderColor: '#10b981', // Emerald 500
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 3.5,
+                    yAxisID: 'yWeight',
+                    tension: 0.1,
+                    pointRadius: 1,
+                    pointHoverRadius: 6,
+                    fill: true
+                },
+                {
+                    label: "Growth Rate f'(x) (g/day)",
+                    data: rateData,
+                    borderColor: '#818cf8', // Indigo 400
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    yAxisID: 'yRate',
+                    tension: 0.1,
+                    pointRadius: 1,
+                    pointHoverRadius: 6
+                },
+                {
+                    label: 'Tangent Slope f\'(x)',
+                    data: [], // Populated dynamically on click
+                    borderColor: '#f43f5e', // Rose 500
+                    backgroundColor: 'transparent',
+                    borderWidth: 2.5,
+                    pointRadius: 0,
+                    yAxisID: 'yWeight',
+                    hidden: false
+                }
+            ]
+        };
+
+        const config = {
+            type: 'line',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                stacked: false,
+                plugins: {
+                    legend: {
+                        display: false // Use custom legend styling instead
+                    },
+                    tooltip: {
+                        backgroundColor: '#1e293b',
+                        titleColor: '#f8fafc',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1,
+                        padding: 12,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.datasetIndex === 0) {
+                                    label += Math.round(context.raw) + ' g';
+                                } else if (context.datasetIndex === 1) {
+                                    label += context.raw.toFixed(2) + ' g/day';
+                                } else {
+                                    label += Math.round(context.raw) + ' g';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#94a3b8',
+                            font: { size: 11 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Bird Age (Days in Cycle)',
+                            color: '#94a3b8',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    },
+                    yWeight: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        },
+                        ticks: {
+                            color: '#10b981',
+                            font: { size: 11 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Cumulative Body Weight f(x) [Grams]',
+                            color: '#10b981',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    },
+                    yRate: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: {
+                            drawOnChartArea: false, // only want the grid lines for one axis
+                        },
+                        ticks: {
+                            color: '#818cf8',
+                            font: { size: 11 }
+                        },
+                        title: {
+                            display: true,
+                            text: "Growth Velocity f'(x) [Grams / Day]",
+                            color: '#818cf8',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    }
+                },
+                onClick: (e) => {
+                    handleChartClick(e);
+                }
+            }
+        };
+
+        const growthChart = new Chart(ctx, config);
+
+        
+        // Calculate dynamic tangent lines: y - y0 = m(x - x0) => y = m*(x - x0) + y0
+        function drawTangentLine(x0) {
+            const m = getDerivative(x0); // Slope at x0
+            const y0 = getWeight(x0);     // Value at x0
+
+            const tangentValues = labels.map(x => {
+                // Return null if out of a safe display range around the clicked index to maintain visuals
+                if (x < x0 - 8 || x > x0 + 8) return null;
+                return m * (x - x0) + y0;
+            });
+
+            growthChart.data.datasets[2].data = tangentValues;
+            growthChart.update();
+        }
+
+        // Capture Chart Coordinates upon Click
+        function handleChartClick(event) {
+            const points = growthChart.getElementsAtEventForMode(event, 'nearest', { intersect: false }, true);
+            if (points.length > 0) {
+                const clickedIndex = points[0].index;
+                updateTelemetry(clickedIndex);
+            }
+        }
+
+
+        // Dynamic Husbandry Content Database
+        const adviceDatabase = {
+            brooding: {
+                stage: "Brooding/Starter Phase",
+                icon: "fa-solid fa-egg",
+                iconColor: "text-amber-400",
+                layman: "In this critical starter window (Day 0-7), the chicks establish basic thermal and vascular systems. Absolute weight is tiny, but the relative growth rate is highly critical. Daily weight gain climbs from 10g/day to 29g/day.",
+                calculus: "The derivative value represents the acceleration of initial biological protein accretion. At this phase, small variations in ambient room heat directly shift the gradient coefficient f'(x)."
+            },
+            growing: {
+                stage: "Grower Phase",
+                icon: "fa-solid fa-feather",
+                iconColor: "text-teal-400",
+                layman: "During Day 8-21, skeletal frames and internal organs are expanding. Daily growth velocity exceeds 40g/day, hitting 70g/day. Keep humidity below 70% in Malaysian climates to allow adequate evaporative panting.",
+                calculus: "The high positive value of the first derivative f'(x) means the animal is consuming and converting amino acids at optimal chemical efficiency. FCR here is highly cost-advantageous."
+            },
+            finishing: {
+                stage: "Finisher Phase",
+                icon: "fa-solid fa-dove",
+                iconColor: "text-emerald-400",
+                layman: "Day 22-35 represents maximum biomass yield. The growth derivative reaches an enormous velocity of ~90g to 110g/day. Watch bird density inside your closed house to avoid metabolic heat load problems.",
+                calculus: "At Day 35, the derivative f'(x) is close to its peak. Beyond this, muscle growth begins to plateau, and the rate of weight gain will eventually drop while consumption remains high."
+            },
+            harvest: {
+                stage: "Optimal Market Cycle",
+                icon: "fa-solid fa-truck-ramp-box",
+                iconColor: "text-rose-400",
+                layman: "At Day 36-42, Ross 308 targets market weight (~2.5kg - 2.8kg). Feed conversion efficiency begins to drop as maintenance requirements take over bulk growth.",
+                calculus: "The mathematical slope f'(x) slows down its acceleration. Economically, this is the harvest sweet spot. Keeping chickens past day 42 in Malaysian open-market systems leads to diminishing financial returns."
+            }
+        };
+
+        function getPhaseDetails(day) {
+            if (day <= 7) return adviceDatabase.brooding;
+            if (day <= 21) return adviceDatabase.growing;
+            if (day <= 35) return adviceDatabase.finishing;
+            return adviceDatabase.harvest;
+        }
+
+        // Update DOM Telemetry Panel Elements
+        function updateTelemetry(day) {
+            activeDay = day;
+            const weight = getWeight(day);
+            const derivative = getDerivative(day);
+            const fcr = getFcr(day);
+            const phase = getPhaseDetails(day);
+
+            // Set UI Values
+            document.getElementById('telemetryDay').innerText = day;
+            document.getElementById('outWeight').innerText = Math.round(weight) + " g";
+            document.getElementById('outRate').innerText = derivative.toFixed(2) + " g/day";
+            document.getElementById('scaleStage').innerText = phase.stage;
+            
+            // FCR Updates
+            document.getElementById('fcrVal').innerText = fcr;
+            const feedCost = parseFloat(document.getElementById('feedCostInput').value);
+            const profitImpact = (fcr * feedCost).toFixed(2);
+            document.getElementById('feedProfitVal').innerText = "RM " + profitImpact;
+
+            // Explanations
+            document.getElementById('laymanExplanation').innerHTML = `<strong>Day ${day} (${phase.stage}):</strong> ${phase.layman}`;
+            document.getElementById('derivativeExplanation').innerHTML = `The slope of the tangent at x = ${day} is exactly <strong>${derivative.toFixed(2)}</strong>. ${phase.calculus}`;
+
+            // Update Dynamic Chicken Icon Class and Size
+            const iconEl = document.getElementById('chickenIcon');
+            iconEl.className = `${phase.icon} ${phase.iconColor} text-xl transition-all duration-300`;
+            
+            // Scaled size representation
+            const scaleSize = 1 + (day * 0.02);
+            iconEl.style.transform = `scale(${scaleSize})`;
+
+            // Draw Tangent line visually on chart
+            drawTangentLine(day);
+        }
+
+
+        // Animation Player Functionality
+        document.getElementById('btnPlay').addEventListener('click', () => {
+            if (animationInterval) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+                document.getElementById('btnPlay').innerHTML = `<i class="fa-solid fa-play"></i> Resume`;
+            } else {
+                document.getElementById('btnPlay').innerHTML = `<i class="fa-solid fa-pause"></i> Pause`;
+                if (activeDay >= 42) activeDay = 0;
+                
+                animationInterval = setInterval(() => {
+                    updateTelemetry(activeDay);
+                    activeDay++;
+                    if (activeDay > 42) {
+                        clearInterval(animationInterval);
+                        animationInterval = null;
+                        document.getElementById('btnPlay').innerHTML = `<i class="fa-solid fa-rotate-left"></i> Replay`;
+                    }
+                }, 150);
+            }
+        });
+
+        // Reset Event Listener
+        document.getElementById('btnReset').addEventListener('click', () => {
+            if (animationInterval) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+            }
+            document.getElementById('btnPlay').innerHTML = `<i class="fa-solid fa-play"></i> Animate Lifecycle`;
+            updateTelemetry(0);
+        });
+
+        // Telemetry Feed Cost Input Slider Event Listener
+        document.getElementById('feedCostInput').addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value).toFixed(2);
+            document.getElementById('feedCostVal').innerText = "RM " + val;
+            updateTelemetry(activeDay);
+        });
+
+        // Initialize display to Hatching day status (Day 0)
+        window.onload = function() {
+            updateTelemetry(0);
+        };
+    </script>
+</body>
